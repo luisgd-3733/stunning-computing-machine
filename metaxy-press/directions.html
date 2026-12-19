@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metaxy Press site directions</title>
+<meta name="claude:search" content="Three alternate design directions for the Metaxy Press bookshop website, switchable from a bar at the bottom: Ember, a warm amber and vermilion gradient with a dimensional book; Prism, bold saturated colour blocks with oversized type; and Aurora, a dark luminous field of coloured light with glass panels. Each is a full working homepage for The Still Field, Volume I: Trespass with a format picker, cart and sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+img{max-width:100%;height:auto;display:block}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0 0 .4em;line-height:1.02}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(56px,8vw,120px)}
+[hidden]{display:none!important}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 3D book */
+.stage{perspective:1600px;display:grid;place-items:center}
+.b3d{position:relative;transform-style:preserve-3d;transform:rotateY(26deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);width:100%}
+.b3d img{border-radius:2px 5px 5px 2px;position:relative}
+.b3d::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 2%,rgba(0,0,0,.35) 3.2%,rgba(255,255,255,.08) 4.5%,transparent 9%,transparent 80%,rgba(255,255,255,.08))}
+.b3d .spine{position:absolute;left:0;top:0;bottom:0;width:34px;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,var(--c) ,color-mix(in srgb,var(--c) 55%,#000));}
+.b3d .pages{position:absolute;right:2px;top:1.2%;bottom:1.2%;width:30px;transform-origin:right;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f4efe6 0 1px,#d8d0c2 1px 2px)}
+.b3d .shadow{position:absolute;left:6%;right:-10%;bottom:-7%;height:12%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);transform:translateZ(-60px) rotateX(90deg);filter:blur(2px)}
+.stage:hover .b3d{transform:rotateY(14deg) rotateX(2deg)}
+
+/* shared buy panel */
+.fmts{display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0 0 16px}
+.fmts legend{font-size:14px;opacity:.75;margin-bottom:10px}
+.fmts label{flex:1 1 150px;display:flex;flex-direction:column;justify-content:center;padding:12px 16px;min-height:60px;cursor:pointer;border:1px solid var(--edge);border-radius:var(--r)}
+.fmts label:has(input:checked){border-color:var(--hi);box-shadow:inset 0 0 0 1px var(--hi)}
+.fmts label:has(input:focus-visible){outline:2px solid var(--hi);outline-offset:3px}
+.fmts input{position:absolute;opacity:0;pointer-events:none}
+.fmts small{opacity:.7;font-size:14px}
+.buyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.price{font-size:34px;line-height:1}
+.qty{display:flex;align-items:center;border:1px solid var(--edge);border-radius:var(--r)}
+.qty button{background:none;border:0;color:inherit;min-width:44px;min-height:50px;font-size:20px}
+.qty output{min-width:28px;text-align:center}
+.cta{min-height:52px;padding:0 28px;border:0;border-radius:var(--r);background:var(--hi);color:var(--onhi);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.cta.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px var(--edge)}
+.cta:hover{filter:brightness(1.08)}
+.small{font-size:13px;opacity:.7}
+.signup{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}
+.signup input{flex:1 1 220px;min-height:52px;padding:0 18px;font:16px Inter,sans-serif;border:1px solid var(--edge);border-radius:var(--r);background:transparent;color:inherit}
+.signup input::placeholder{color:inherit;opacity:.55}
+.msg{min-height:1.6em;margin-top:10px;font-size:15px}
+.cartbtn{background:none;border:1px solid var(--edge);color:inherit;border-radius:99px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.cartbtn b{background:var(--hi);color:var(--onhi);border-radius:99px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px}
+nav.top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:18px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.top .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;opacity:.85}
+nav.top .links a:hover{opacity:1}
+
+/* ========== EMBER ========== */
+.ember{--hi:#ffd9a0;--onhi:#3a1206;--edge:rgba(255,226,190,.35);--r:999px;background:#2b0b08;color:#fff1e2}
+.ember h1,.ember h2,.ember h3,.ember .logo,.ember .price{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+.ember .hero{background:radial-gradient(120% 90% at 78% 30%,#ffb35c 0,#f2702f 28%,#b8291b 55%,#4a0f0b 85%,#2b0b08)}
+.ember .logo{font-size:28px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.ember .logo i{font-weight:400}
+.ember nav.top{position:sticky;top:12px;z-index:5;margin:12px auto 0;max-width:1240px;width:calc(100% - 2*max(5vw,16px));padding:10px 14px 10px 22px;border-radius:999px;background:rgba(60,14,8,.35);backdrop-filter:blur(14px);border:1px solid rgba(255,226,190,.25)}
+.ember .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(40px,7vw,110px)}
+.ember .kick{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,241,226,.14);font-size:14px;margin-bottom:22px}
+.ember h1{font-size:clamp(48px,7vw,96px);font-weight:600;letter-spacing:-.025em}
+.ember h1 em{display:block;font-weight:400;font-size:.5em;letter-spacing:0;margin-top:.15em;color:#ffe2bd}
+.ember .lede{font-size:clamp(18px,1.6vw,21px);max-width:44ch;margin:22px 0 30px}
+.ember .stage{max-width:380px;justify-self:center;width:100%}
+.ember .feature{background:linear-gradient(180deg,#2b0b08,#3d120c)}
+.ember .feature .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px)}
+.ember .feature .body p{font-family:Fraunces,serif;font-size:19px;line-height:1.65;color:#ffe9d4}
+.ember .panel{background:linear-gradient(160deg,rgba(255,180,110,.16),rgba(255,120,70,.06));border:1px solid rgba(255,226,190,.22);border-radius:28px;padding:clamp(20px,3vw,32px);align-self:start}
+.ember .series{background:#1d0806}
+.ember .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(5vw,16px) 30px;scrollbar-width:thin}
+.ember .card{flex:0 0 clamp(230px,24vw,290px);scroll-snap-align:start;border-radius:24px;padding:28px 26px 22px;background:radial-gradient(120% 80% at 50% 10%,var(--c),color-mix(in srgb,var(--c) 30%,#1d0806) 75%);text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:18px}
+.ember .card .stage{max-width:170px;margin:6px auto 0}
+.ember .card b{font-family:Fraunces,serif;font-size:28px;font-weight:600;line-height:1}
+.ember .card span{font-size:14px;opacity:.85}
+.ember .railnav{display:flex;gap:10px}
+.ember .railnav button{width:46px;height:46px;border-radius:99px;border:1px solid var(--edge);background:none;color:inherit;font-size:20px}
+.ember .press{background:linear-gradient(135deg,#ffcf8a,#f2702f);color:#2b0b08}
+.ember .press .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ember .press .big{font-family:Fraunces,serif;font-size:clamp(80px,13vw,180px);font-weight:800;line-height:.85;letter-spacing:-.04em}
+.ember .press p{font-size:18px}
+.ember .news{background:#2b0b08;text-align:center}
+.ember .news .signup{margin:22px auto 0}
+.ember footer{padding:30px max(5vw,16px);font-size:14px;opacity:.7;background:#2b0b08;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ========== PRISM ========== */
+.prism{--hi:#111;--onhi:#fff;--edge:rgba(17,17,17,.35);--r:0;background:#ff5b2e;color:#111}
+.prism h1,.prism h2,.prism h3,.prism .logo,.prism .price,.prism .mega{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:850}
+.prism .logo{font-size:24px;text-decoration:none;font-stretch:125%;font-weight:900}
+.prism nav.top{border-bottom:2px solid #111}
+.prism .hero{background:#ff5b2e;overflow:clip}.prism .ticker,.prism .tiles{max-width:100%}
+.prism .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:clamp(30px,5vw,60px) 0;position:relative}
+.prism .mega{grid-column:1/-1;font-size:clamp(40px,11vw,160px);line-height:.85;letter-spacing:-.03em;margin:0;color:#111;font-stretch:125%}
+.prism .mega span{display:block;font-size:.3em;letter-spacing:0;font-stretch:100%;font-weight:700;margin-bottom:.25em}
+.prism .hero .copy{padding-bottom:clamp(30px,5vw,70px)}
+.prism .hero .copy p{font-size:clamp(18px,1.6vw,21px);max-width:40ch;font-weight:500}
+.prism .hero .stage{max-width:360px;justify-self:center;width:100%;margin-top:-6vw;margin-bottom:-60px;position:relative;z-index:2}
+.prism .tag{display:inline-block;background:#111;color:#ffd84d;padding:6px 12px;font-weight:700;font-size:14px;margin-bottom:16px}
+.prism .ticker{background:#111;color:#ffd84d;overflow:hidden;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:800;font-stretch:125%;font-size:clamp(18px,2vw,26px);padding:14px 0}
+.prism .ticker div{display:inline-block;animation:tick 40s linear infinite;padding-left:100%}
+@keyframes tick{to{transform:translateX(-100%)}}
+.prism .feature{background:#ffd84d}
+.prism .feature .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px)}
+.prism .feature h2{font-size:clamp(36px,5vw,64px)}
+.prism .feature .body p{font-size:19px;line-height:1.6;font-weight:450}
+.prism .panel{background:#fff;border:2px solid #111;box-shadow:10px 10px 0 #111;padding:clamp(20px,3vw,30px);align-self:start}
+.prism .series{background:#1f3cff;color:#fff;--edge:rgba(255,255,255,.5)}
+.prism .series h2{font-size:clamp(40px,6vw,80px)}
+.prism .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0;border-top:2px solid #fff;border-left:2px solid #fff;margin-top:30px}
+.prism .tile{border-right:2px solid #fff;border-bottom:2px solid #fff;background:var(--c);color:#111;text-decoration:none;padding:24px;display:flex;flex-direction:column;gap:18px;min-height:360px}
+.prism .tile .stage{max-width:150px;margin:auto}
+.prism .tile b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:850;font-size:26px;line-height:1}
+.prism .tile span{font-weight:600;font-size:14px}
+.prism .press{background:#ffc2d1}
+.prism .press .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.prism .press .wrap{grid-template-columns:minmax(0,1fr)}.prism .press .big{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(56px,13vw,190px);line-height:.85;letter-spacing:-.04em}
+.prism .press p{font-size:19px;font-weight:450}
+.prism .news{background:#111;color:#fff;--hi:#ffd84d;--onhi:#111;--edge:rgba(255,255,255,.4)}
+.prism .news h2{font-size:clamp(40px,6vw,80px)}
+.prism footer{background:#111;color:#fff;padding:24px max(5vw,16px);border-top:2px solid #333;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.prism .cartbtn{border:2px solid #111;border-radius:0}
+.prism .cartbtn b{background:#111;color:#ffd84d;border-radius:0}
+
+/* ========== AURORA ========== */
+.aurora{--hi:#fff;--onhi:#0b0a1a;--edge:rgba(255,255,255,.22);--r:14px;background:#0a0918;color:#eef0ff}
+.aurora h1,.aurora h2,.aurora h3,.aurora .logo,.aurora .price{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.aurora .logo{font-size:30px;text-decoration:none}
+.aurora .sky{position:absolute;inset:0;z-index:-2;background:
+ radial-gradient(40% 50% at 70% 35%,rgba(242,166,90,.75),transparent 70%),
+ radial-gradient(35% 45% at 20% 20%,rgba(111,182,255,.55),transparent 70%),
+ radial-gradient(40% 40% at 35% 85%,rgba(232,143,180,.5),transparent 70%),
+ radial-gradient(30% 35% at 92% 85%,rgba(230,220,138,.35),transparent 70%),
+ radial-gradient(45% 50% at 50% 50%,rgba(125,108,240,.35),transparent 75%),#0a0918}
+.aurora .hero{position:relative;isolation:isolate;overflow:hidden}
+.aurora .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(40px,7vw,110px) clamp(60px,9vw,140px)}
+.aurora .kick{font-size:14px;opacity:.85;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.aurora .kick::before{content:"";width:8px;height:8px;border-radius:99px;background:#f2a65a;box-shadow:0 0 12px #f2a65a}
+.aurora h1{font-size:clamp(56px,8vw,112px);letter-spacing:-.02em;line-height:.95}
+.aurora h1 em{display:block;font-size:.48em;color:#ffd8ad}
+.aurora .lede{font-size:clamp(18px,1.6vw,21px);max-width:44ch;margin:22px 0 30px;color:#dfe2ff}
+.aurora .stage{max-width:370px;justify-self:center;width:100%;filter:drop-shadow(0 0 60px rgba(242,166,90,.35))}
+.aurora .glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);border-radius:24px}
+.aurora .feature .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px)}
+.aurora .feature h2,.aurora .series h2,.aurora .news h2{font-size:clamp(40px,5vw,64px)}
+.aurora .feature .body p{font-size:18px;line-height:1.7;color:#d7daf5}
+.aurora .panel{padding:clamp(20px,3vw,32px);align-self:start}
+.aurora .series{position:relative;isolation:isolate}
+.aurora .orbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:clamp(18px,3vw,36px);margin-top:36px}
+.aurora .orb{text-decoration:none;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.aurora .orb .halo{position:relative;width:100%;padding:12% 14%;border-radius:20px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 70%,transparent),transparent);}
+.aurora .orb img{border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.5);transition:transform .4s}
+.aurora .orb:hover img{transform:translateY(-6px)}
+.aurora .orb b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;line-height:1}
+.aurora .orb span{font-size:13px;opacity:.7}
+.aurora .press .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.aurora .press .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(80px,12vw,170px);line-height:.85;background:linear-gradient(90deg,#6fb6ff,#e88fb4,#f2a65a,#e6dc8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aurora .press p{font-size:18px;color:#d7daf5}
+.aurora .news{text-align:center;position:relative;isolation:isolate;overflow:hidden}
+.aurora .news .sky{opacity:.6}
+.aurora .news .signup{margin:22px auto 0}
+.aurora footer{padding:30px max(5vw,16px);font-size:14px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* responsive */
+@media(max-width:860px){
+ .ember .hero .wrap,.ember .feature .wrap,.ember .press .wrap,.prism .hero .wrap,.prism .feature .wrap,.prism .press .wrap,.aurora .hero .wrap,.aurora .feature .wrap,.aurora .press .wrap{grid-template-columns:minmax(0,1fr)}
+ .ember .hero .stage,.aurora .hero .stage{max-width:250px;order:-1}
+ .prism .hero .stage{max-width:240px;margin:0 auto -40px}
+ nav.top .links{display:none}
+ nav.top .cartbtn{margin-left:auto}
+}
+
+/* switcher + drawer */
+#switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(15,15,20,.86);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);font:500 14px Inter,sans-serif;max-width:calc(100% - 24px)}
+#switch span{color:#aaa;padding:0 10px 0 12px;align-self:center}
+#switch a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
+#switch a[aria-current]{background:#fff;color:#111}
+@media(max-width:480px){#switch span{display:none}}
+#drawer{position:fixed;inset:0;z-index:60;display:none;color:#111;font-family:Inter,sans-serif}
+#drawer.open{display:block}
+#shade{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;padding:26px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+#drawer .head{display:flex;justify-content:space-between;align-items:center}
+#drawer h2{font:600 24px Inter,sans-serif;margin:0}
+#drawer button{min-height:44px;padding:0 18px;border:1px solid #111;background:#fff;border-radius:8px}
+#drawer #checkout{background:#111;color:#fff}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #ddd}
+.ln .rm{border:0!important;padding:0!important;min-height:30px!important;text-decoration:underline;color:#666;justify-self:start;font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:20px}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<nav id="switch" aria-label="Design directions"><span>Direction</span><a href="#ember">Ember</a><a href="#prism">Prism</a><a href="#aurora">Aurora</a></nav>
+
+<div id="drawer" aria-hidden="true">
+  <div id="shade"></div>
+  <aside role="dialog" aria-modal="true" aria-label="Cart">
+    <div class="head"><h2>Cart</h2><button id="close" type="button">Close</button></div>
+    <div id="lines"></div>
+    <div class="total"><span>Subtotal</span><span id="sub">$0.00</span></div>
+    <button id="checkout" type="button">Checkout</button>
+    <p class="small" id="coNote" style="margin:0"></p>
+  </aside>
+</div>
+
+<script>
+{
+const VOLS=[["I","Trespass","#f2a65a"],["II","Cleave","#f08a5d"],["III","Repossess","#9ec9e8"],["IV","Anoint","#ef6a45"],["V","Quickening","#6fb6ff"],["VI","Recurrence","#e88fb4"],["VII","Wake","#e6dc8a"]]
+ .map(([n,t,c])=>({n,t,c,img:`covers/series-${n.toLowerCase()}-${t.toLowerCase()}.jpg`}));
+const FMTS=[{id:"pb",name:"Paperback",info:"6 × 9 in",price:19.99},{id:"eb",name:"Ebook",info:"EPUB, DRM-free",price:9.99}];
+const LEDE="In a dying Appalachian town, a fourteen-year-old girl lies down in a clearing on a closed ridge and comes back open to the inner lives of the people around her.";
+const BODY=[
+ "Days after June dies, still keeping a forty-eight-year vigil for a man who went up the mountain in 1978 and never came down, Del Zamora climbs the closed trail on a dare. What she brings back looks, to anyone watching, exactly like grief, or adolescence, or illness. Every strange thing that follows has an ordinary explanation.",
+ "A discredited folklorist arrives in Hollis Gap with a 1938 recording of a song nobody in town remembers. A married couple go looking for the same experience on purpose. And the constable, the most beloved man in town, watches all of it with an attention that only slowly shows itself for what it is.",
+ "A literary Appalachian mystery about grief, belief, and what a town does when it would rather explain a thing than know it."];
+const PRESS="In Plato's <i>Symposium</i>, the <i>metaxy</i> is the in-between, where the human and whatever lies beyond it meet. Metaxy Press publishes fiction that lives there, beginning with <i>The Still Field</i>, a series of seven novels by Luis Dechtiar.";
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toFixed(2);
+let state={dir:"ember",fmt:"pb",q:1,cart:{},email:""};
+
+const book=(v,cls="")=>`<div class="stage ${cls}"><div class="b3d" style="--c:${v.c}"><span class="spine"></span><span class="pages"></span><img src="${v.img}" width="800" height="1200" alt="Cover of The Still Field, Volume ${v.n}: ${v.t}"><span class="shadow"></span></div></div>`;
+const nav=logo=>`<nav class="top" aria-label="Main">${logo}<div class="links"><a href="#feature">The book</a><a href="#series">The series</a><a href="#press">The press</a><a href="#news">News</a></div><button class="cartbtn" type="button" data-cart>Cart <b class="count">0</b></button></nav>`;
+const buy=`<fieldset class="fmts"><legend>Format</legend>${FMTS.map(f=>`<label><input type="radio" name="fmt" value="${f.id}">${f.name}<small>${f.info}</small></label>`).join("")}</fieldset>
+<div class="buyrow"><span class="price"></span><div class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer">−</button><output class="qv">1</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="cta" type="button" data-add>Preorder</button></div>
+<p class="small" style="margin:14px 0 0">Publishes on the Fourth of July. Prices are samples until they are set.</p>`;
+const signup=`<form class="signup" novalidate><input type="email" name="email" class="em" autocomplete="email" placeholder="Email address" aria-label="Email address"><button class="cta" type="submit">Subscribe</button></form><div class="msg" role="status"></div>`;
+const T=VOLS[0];
+
+const DIRS={
+ember:()=>`
+<section class="hero grain">
+ ${nav(`<a class="logo" href="#ember">Metaxy <i>Press</i></a>`)}
+ <div class="wrap">
+  <div><span class="kick">The Still Field · Volume I</span>
+   <h1>Trespass<em>by Luis Dechtiar</em></h1>
+   <p class="lede">${LEDE}</p>
+   <div class="buyrow"><a class="cta" href="#feature">Preorder the book</a><a class="cta ghost" href="#series">Explore the series</a></div></div>
+  ${book(T)}
+ </div>
+</section>
+<section class="sec feature grain" id="feature"><div class="wrap">
+ <div class="body"><h2>A town that would rather explain than know</h2>${BODY.map(p=>`<p>${p}</p>`).join("")}</div>
+ <div class="panel"><h3 style="font-size:28px">Preorder <i>Trespass</i></h3>${buy}</div>
+</div></section>
+<section class="sec series" id="series" style="padding-bottom:clamp(30px,4vw,60px)"><div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><h2 style="font-size:clamp(40px,5vw,64px)">Seven volumes, one field</h2><p style="max-width:52ch;opacity:.85;margin:0">Each book returns to the same ridge. Volume I is first; the rest follow from Metaxy Press.</p></div><div class="railnav"><button type="button" data-rail="-1" aria-label="Previous">←</button><button type="button" data-rail="1" aria-label="Next">→</button></div></div>
+ <div class="rail" id="rail">${VOLS.map(v=>`<a class="card" href="#feature" style="--c:${v.c}">${book(v)}<div><span>Volume ${v.n}</span><br><b>${v.t}</b></div><span>${v.n==="I"?"Preorder now":"Forthcoming"}</span></a>`).join("")}</div>
+</section>
+<section class="sec press grain" id="press"><div class="wrap"><div class="big">metaxy</div><div><h2 style="font-size:clamp(34px,4vw,52px)">The space between</h2><p>${PRESS}</p></div></div></section>
+<section class="sec news" id="news"><div class="wrap"><h2 style="font-size:clamp(40px,5vw,64px)">Letters from the ridge</h2><p style="opacity:.85">New volumes, readings and launch news. No more than one a month.</p>${signup}</div></section>
+<footer><span>© 2026 Metaxy Press</span><span>Ember direction</span></footer>`,
+
+prism:()=>`
+<section class="hero">
+ ${nav(`<a class="logo" href="#prism">METAXY</a>`)}
+ <div class="wrap">
+  <h1 class="mega"><span>The Still Field, Volume I</span>TRESPASS</h1>
+  <div class="copy"><span class="tag">Luis Dechtiar · Out July 4</span><p>${LEDE}</p><div class="buyrow"><a class="cta" href="#feature">Preorder</a><a class="cta ghost" href="#series">The series</a></div></div>
+  ${book(T)}
+ </div>
+</section>
+<div class="ticker" aria-hidden="true"><div>${Array(3).fill(VOLS.map(v=>`${v.n} ${v.t.toUpperCase()}`).join("  ✦  ")).join("  ✦  ")}</div></div>
+<section class="sec feature" id="feature"><div class="wrap">
+ <div class="body"><h2>WHAT CAME DOWN FROM THE RIDGE</h2>${BODY.map(p=>`<p>${p}</p>`).join("")}</div>
+ <div class="panel"><h3 style="font-size:26px">PREORDER</h3>${buy}</div>
+</div></section>
+<section class="sec series" id="series"><div class="wrap"><h2>SEVEN VOLUMES</h2><p style="max-width:52ch">One piece of ground, seven books. Volume I is first.</p>
+ <div class="tiles">${VOLS.map(v=>`<a class="tile" href="#feature" style="--c:${v.c}"><span>VOLUME ${v.n}</span><b>${v.t.toUpperCase()}</b>${book(v)}<span>${v.n==="I"?"Preorder now →":"Forthcoming"}</span></a>`).join("")}</div></div></section>
+<section class="sec press" id="press"><div class="wrap"><div class="big">METAXY</div><div><h2 style="font-size:clamp(30px,3.6vw,46px)">THE SPACE BETWEEN</h2><p>${PRESS}</p></div></div></section>
+<section class="sec news" id="news"><div class="wrap"><h2>STAY IN THE LOOP</h2><p>New volumes, readings and launch news.</p>${signup}</div></section>
+<footer><span>© 2026 Metaxy Press</span><span>Prism direction</span></footer>`,
+
+aurora:()=>`
+<section class="hero grain"><div class="sky"></div>
+ ${nav(`<a class="logo" href="#aurora">Metaxy Press</a>`)}
+ <div class="wrap">
+  <div><div class="kick">The Still Field · Volume I · Out July 4</div>
+   <h1>Trespass<em>Luis Dechtiar</em></h1>
+   <p class="lede">${LEDE}</p>
+   <div class="buyrow"><a class="cta" href="#feature">Preorder</a><a class="cta ghost" href="#series">The series</a></div></div>
+  ${book(T)}
+ </div>
+</section>
+<section class="sec feature" id="feature"><div class="wrap">
+ <div class="body"><h2>Every strange thing has an ordinary explanation</h2>${BODY.map(p=>`<p>${p}</p>`).join("")}</div>
+ <div class="panel glass"><h3 style="font-size:32px">Preorder <i>Trespass</i></h3>${buy}</div>
+</div></section>
+<section class="sec series" id="series"><div class="wrap"><h2>The Still Field, in seven volumes</h2><p style="max-width:52ch;color:#cfd3f2">Each book carries its own light. Volume I is first; the rest follow.</p>
+ <div class="orbs">${VOLS.map(v=>`<a class="orb" href="#feature" style="--c:${v.c}"><div class="halo"><img src="${v.img}" width="800" height="1200" loading="lazy" alt="Cover of Volume ${v.n}: ${v.t}"></div><span>Volume ${v.n}</span><b>${v.t}</b></a>`).join("")}</div></div></section>
+<section class="sec press" id="press"><div class="wrap"><div class="big">metaxy</div><div><h2 style="font-size:clamp(34px,4vw,52px)">The space between</h2><p>${PRESS}</p></div></div></section>
+<section class="sec news grain" id="news"><div class="sky"></div><div class="wrap"><h2>News from the field</h2><p style="color:#dfe2ff">New volumes, readings and launch news. No more than one a month.</p>${signup}</div></section>
+<footer><span>© 2026 Metaxy Press</span><span>Aurora direction</span></footer>`
+};
+
+function sync(){
+  document.querySelectorAll("input[name=fmt]").forEach(i=>i.checked=i.value===state.fmt);
+  document.querySelectorAll(".price").forEach(e=>e.textContent=money(FMTS.find(f=>f.id===state.fmt).price));
+  document.querySelectorAll(".qv").forEach(e=>e.textContent=state.q);
+  document.querySelectorAll(".em").forEach(e=>e.value=state.email);
+  const items=FMTS.filter(f=>state.cart[f.id]);
+  document.querySelectorAll(".count").forEach(e=>e.textContent=items.reduce((s,f)=>s+state.cart[f.id],0));
+  $("lines").innerHTML=items.length?items.map(f=>`<div class="ln"><span><i>Trespass</i>, ${f.name.toLowerCase()} × ${state.cart[f.id]}</span><span>${money(f.price*state.cart[f.id])}</span><button class="rm" type="button" data-rm="${f.id}">Remove</button></div>`).join(""):`<p class="small">Your cart is empty.</p>`;
+  $("sub").textContent=money(items.reduce((s,f)=>s+f.price*state.cart[f.id],0));
+  $("checkout").disabled=!items.length;
+}
+function show(){
+  const h=location.hash.slice(1);
+  if(DIRS[h])state.dir=h;
+  document.body.className=state.dir;
+  $("app").innerHTML=DIRS[state.dir]();
+  document.querySelectorAll("#switch a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+state.dir));
+  sync();
+  if(DIRS[h])scrollTo(0,0);
+}
+const save=()=>window.claude?.hot?.snapshot?.(()=>state);
+function open(v){$("drawer").classList.toggle("open",v);$("drawer").setAttribute("aria-hidden",!v);if(v)$("close").focus()}
+
+addEventListener("hashchange",()=>{if(DIRS[location.hash.slice(1)]){show();save()}});
+document.addEventListener("change",e=>{if(e.target.name==="fmt"){state.fmt=e.target.value;sync();save()}});
+document.addEventListener("input",e=>{if(e.target.classList.contains("em")){state.email=e.target.value;save()}});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.q){state.q=Math.min(20,Math.max(1,state.q+ +t.dataset.q));sync();save()}
+  else if(t.hasAttribute("data-add")){state.cart[state.fmt]=(state.cart[state.fmt]||0)+state.q;state.q=1;sync();save();open(true)}
+  else if(t.hasAttribute("data-cart"))open(true);
+  else if(t.dataset.rm){delete state.cart[t.dataset.rm];sync();save()}
+  else if(t.dataset.rail){const r=$("rail");r.scrollBy({left:+t.dataset.rail*r.clientWidth*.8,behavior:"smooth"})}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=e.target,v=f.querySelector(".em").value.trim(),m=f.nextElementSibling;
+  m.textContent=/^\S+@\S+\.\S+$/.test(v)?"Sign-up is not connected to a mailing list yet, so nothing was sent.":"Please enter a valid email address.";
+});
+$("close").addEventListener("click",()=>open(false));
+$("shade").addEventListener("click",()=>open(false));
+$("checkout").addEventListener("click",()=>{$("coNote").textContent="Checkout is not connected yet. It will hand over to the press's payment provider once one is set up."});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape")open(false);
+  const r=$("rail");if(r&&r.contains(document.activeElement)&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))r.scrollBy({left:(e.key==="ArrowRight"?1:-1)*r.clientWidth*.8,behavior:"smooth"});
+});
+
+const start=d=>{if(d&&d.cart)Object.assign(state,d);show()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
